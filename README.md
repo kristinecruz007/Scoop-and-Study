@@ -4,7 +4,6 @@ A cozy, original C++ desktop study game: animal customers visit your ice cream s
 
 ## Play the assignment
 
-[Watch the 25-second gameplay demo](demo/gameplay.mp4). It shows a new shop taking a customer's order, answering a study question, docking the receipt, building a sundae and serving it.
 
 **Windows 10 or 11 (x64).** Download the repository using **Code → Download ZIP**, extract it fully, and double-click **ScoopAndStudy.exe**. Keep the `assets` folder beside the executable. The packaged game includes raylib and uses the Windows Universal CRT.
 
