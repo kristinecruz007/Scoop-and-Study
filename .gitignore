@@ -1,0 +1,10 @@
+build*/
+capture-*.png
+*.scoop
+*.scoop.bak
+*.scoop.tmp
+.DS_Store
+
+Scoop_and_Study_Submission.txt
+ScoopAndStudyData/
+progress-before-reset-*

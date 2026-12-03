@@ -1,0 +1,5 @@
+question	A	B	C	D	correct	explanation
+What is log10(1000)?	2	3	10	100	B	10 cubed equals 1000.
+What is the reference angle of 150 degrees?	30 degrees	60 degrees	90 degrees	150 degrees	A	180 minus 150 equals 30.
+What is the domain of ln(x)?	All real numbers	x >= 0	x < 0	x > 0	D	The real logarithm requires a positive input.
+Which identity is always true?	sin(x) + cos(x) = 1	tan(x) = cos(x) / sin(x)	sin^2(x) + cos^2(x) = 1	sin^2(x) - cos^2(x) = 1	C	This is the Pythagorean identity.

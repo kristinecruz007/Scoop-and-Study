@@ -1,0 +1,3 @@
+Open Sans fonts: Digitized data copyright (c) 2010–2011 Google Corporation. Licensed under Apache License 2.0; see OpenSans-LICENSE.txt.
+Raylib: Copyright (c) 2013–2024 Ramon Santamaria and contributors; see raylib-LICENSE.txt. Raylib is downloaded at build time, not bundled here.
+Animal characters (assets/art/animal_*.png), seaside parlor backdrop (assets/art/bg_parlor.png), shop artwork, and game code are original for this project. Hello Kitty Island Adventure, Papa's Freezeria, and Animal Crossing assets are not included.

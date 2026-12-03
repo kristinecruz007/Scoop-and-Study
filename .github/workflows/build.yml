@@ -1,0 +1,50 @@
+name: Desktop builds
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test game logic
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Set up software OpenGL for the Windows runner
+        if: runner.os == 'Windows'
+        uses: ssciwr/setup-mesa-dist-win@v3
+      - name: Run Windows interface tests and both game builds
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cmake --build build --config Release --target scoop_ui_tests
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./build/Release/scoop_ui_tests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($image in @('./ScoopAndStudy.exe', './build/Release/ScoopAndStudy.exe')) {
+            $process = Start-Process $image -ArgumentList '--smoke' -PassThru
+            if (!$process.WaitForExit(60000)) { $process.Kill(); throw "Game startup timed out" }
+            if ($process.ExitCode -ne 0) { throw "Game startup failed for $image" }
+          }
+      - name: Package macOS app
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent build/ScoopAndStudy.app ScoopAndStudy-macOS.zip
+      - name: Upload macOS app
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScoopAndStudy-macOS
+          path: ScoopAndStudy-macOS.zip
+      - name: Upload Windows game
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScoopAndStudy-Windows
+          path: |
+            build/Release/ScoopAndStudy.exe
+            build/Release/assets/
